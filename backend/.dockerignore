@@ -1,0 +1,6 @@
+.git
+.gitignore
+uploads/*
+Dockerfile
+README.md
+
