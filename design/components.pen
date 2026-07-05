@@ -1,0 +1,170 @@
+{
+  "version": "1",
+  "variables": {
+    "color.primary": {
+      "type": "color",
+      "value": "#1A2B56"
+    },
+    "color.sidebar": {
+      "type": "color",
+      "value": "#1A234E"
+    },
+    "color.border": {
+      "type": "color",
+      "value": "#E2E8F0"
+    },
+    "color.accent": {
+      "type": "color",
+      "value": "#9E2127"
+    }
+  },
+  "children": [
+    {
+      "id": "comp-sidebar",
+      "type": "frame",
+      "name": "Component / AppSidebar",
+      "reusable": true,
+      "x": 0,
+      "y": 0,
+      "width": 256,
+      "height": 900,
+      "fill": "$color.sidebar",
+      "layout": "vertical",
+      "padding": 20,
+      "gap": 4,
+      "children": [
+        {
+          "id": "sb-brand",
+          "type": "frame",
+          "layout": "vertical",
+          "gap": 8,
+          "padding": [
+            0,
+            0,
+            24,
+            0
+          ],
+          "children": [
+            {
+              "id": "sb-logo",
+              "type": "frame",
+              "width": 216,
+              "height": 80,
+              "fill": "#FFFFFF",
+              "cornerRadius": 8,
+              "padding": 12,
+              "layout": "vertical",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "id": "sb-logo-img",
+                  "type": "frame",
+                  "width": 192,
+                  "height": 56,
+                  "fill": {
+                    "type": "image",
+                    "url": "./assets/kaiyao-logo.png",
+                    "mode": "fit"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "sb-title",
+              "type": "text",
+              "content": "北京凯耀律师事务所 · 案件管理系统",
+              "fontSize": 12,
+              "fill": "#94A3B8"
+            }
+          ]
+        },
+        {
+          "id": "sb-item-active",
+          "type": "frame",
+          "width": 224,
+          "height": 40,
+          "fill": "$color.primary",
+          "cornerRadius": 8,
+          "padding": [
+            0,
+            12
+          ],
+          "layout": "horizontal",
+          "alignItems": "center",
+          "children": [
+            {
+              "id": "sb-item-active-t",
+              "type": "text",
+              "content": "导航项（激活）",
+              "fontSize": 14,
+              "fontWeight": 600,
+              "fill": "#FFFFFF"
+            }
+          ]
+        },
+        {
+          "id": "sb-item",
+          "type": "text",
+          "content": "导航项",
+          "fontSize": 14,
+          "fill": "#94A3B8"
+        }
+      ]
+    },
+    {
+      "id": "comp-data-table",
+      "type": "frame",
+      "name": "Component / DataTable",
+      "reusable": true,
+      "x": 300,
+      "y": 0,
+      "width": 800,
+      "height": 400,
+      "fill": "#FFFFFF",
+      "cornerRadius": 8,
+      "stroke": {
+        "fill": "$color.border",
+        "thickness": 1
+      },
+      "padding": 16,
+      "children": [
+        {
+          "type": "text",
+          "content": "表头行",
+          "fontSize": 13,
+          "fontWeight": 600
+        },
+        {
+          "type": "text",
+          "content": "数据行 x N",
+          "fontSize": 13,
+          "fill": "#64748B"
+        }
+      ]
+    },
+    {
+      "id": "comp-primary-btn",
+      "type": "frame",
+      "name": "Component / PrimaryButton",
+      "reusable": true,
+      "x": 0,
+      "y": 960,
+      "width": 120,
+      "height": 40,
+      "fill": "$color.primary",
+      "cornerRadius": 8,
+      "layout": "vertical",
+      "justifyContent": "center",
+      "alignItems": "center",
+      "children": [
+        {
+          "type": "text",
+          "content": "按钮",
+          "fontSize": 14,
+          "fill": "#FFFFFF"
+        }
+      ]
+    }
+  ]
+}

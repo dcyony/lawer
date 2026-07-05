@@ -37,7 +37,18 @@ GET /healthz
 GET /readyz
 GET /api/healthz
 GET /api/readyz
+POST /api/auth/login
+GET /api/auth/me
 ```
+
+Default admin account (auto-seeded on first startup):
+
+```text
+email: admin@example.com
+password: Admin123456
+```
+
+Business APIs are under `/api` and require `Authorization: Bearer <token>` unless noted otherwise.
 
 `/healthz` checks whether the HTTP service is alive.
 
@@ -65,8 +76,8 @@ docker compose build backend
 If Docker is only available inside WSL and the current WSL user is not in the `docker` group, validation can be run as root:
 
 ```powershell
-wsl -u root bash -lc "cd /mnt/d/space/law-project && docker compose config"
-wsl -u root bash -lc "cd /mnt/d/space/law-project && docker compose build backend"
+wsl -u root bash -lc "cd /mnt/d/space/lawer && docker compose config"
+wsl -u root bash -lc "cd /mnt/d/space/lawer && docker compose build backend"
 ```
 
 If Docker reports `network is unreachable` while pulling base images, fix WSL/Docker networking first, then rerun the build.

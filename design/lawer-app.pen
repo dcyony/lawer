@@ -1,0 +1,1731 @@
+{
+  "version": "1",
+  "variables": {
+    "color.primary": {
+      "type": "color",
+      "value": "#1A2B56"
+    },
+    "color.primaryDark": {
+      "type": "color",
+      "value": "#141F45"
+    },
+    "color.sidebar": {
+      "type": "color",
+      "value": "#1A234E"
+    },
+    "color.sidebarDeep": {
+      "type": "color",
+      "value": "#141B3D"
+    },
+    "color.surface": {
+      "type": "color",
+      "value": "#F5F7FA"
+    },
+    "color.card": {
+      "type": "color",
+      "value": "#FFFFFF"
+    },
+    "color.text": {
+      "type": "color",
+      "value": "#0F172A"
+    },
+    "color.muted": {
+      "type": "color",
+      "value": "#64748B"
+    },
+    "color.border": {
+      "type": "color",
+      "value": "#E2E8F0"
+    },
+    "color.warningBg": {
+      "type": "color",
+      "value": "#FFFBEB"
+    },
+    "color.danger": {
+      "type": "color",
+      "value": "#EF4444"
+    },
+    "color.success": {
+      "type": "color",
+      "value": "#10B981"
+    },
+    "color.warning": {
+      "type": "color",
+      "value": "#F59E0B"
+    },
+    "color.accent": {
+      "type": "color",
+      "value": "#9E2127"
+    }
+  },
+  "children": [
+    {
+      "id": "page-login",
+      "type": "frame",
+      "name": "01-登录页 /login",
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 900,
+      "fill": "#FFFFFF",
+      "layout": "horizontal",
+      "children": [
+        {
+          "id": "login-left",
+          "type": "frame",
+          "x": 0,
+          "y": 0,
+          "width": 648,
+          "height": 900,
+          "fill": "$color.sidebarDeep",
+          "layout": "vertical",
+          "padding": 48,
+          "gap": 24,
+          "children": [
+            {
+              "id": "login-brand-block",
+              "type": "frame",
+              "layout": "vertical",
+              "gap": 12,
+              "children": [
+                {
+                  "id": "login-logo",
+                  "type": "frame",
+                  "width": 300,
+                  "height": 120,
+                  "fill": "#FFFFFF",
+                  "cornerRadius": 8,
+                  "padding": 12,
+                  "layout": "vertical",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "login-logo-img",
+                      "type": "frame",
+                      "width": 276,
+                      "height": 96,
+                      "fill": {
+                        "type": "image",
+                        "url": "./assets/kaiyao-logo.png",
+                        "mode": "fit"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "login-system-name",
+                  "type": "text",
+                  "content": "案件管理系统",
+                  "fontSize": 14,
+                  "fill": "#94A3B8"
+                }
+              ]
+            },
+            {
+              "id": "login-hero-spacer",
+              "type": "frame",
+              "height": 180
+            },
+            {
+              "id": "login-slogan",
+              "type": "text",
+              "content": "以科技赋能正义",
+              "fontSize": 36,
+              "fontWeight": 700,
+              "fill": "#FFFFFF"
+            },
+            {
+              "id": "login-values",
+              "type": "text",
+              "content": "严谨 · 高效 · 绝对安全",
+              "fontSize": 18,
+              "fontWeight": 600,
+              "fill": "$color.primary"
+            },
+            {
+              "id": "login-desc",
+              "type": "text",
+              "content": "面向律所内部案件协作，数据加密存储，\n关键操作全程审计，符合合规要求。",
+              "fontSize": 14,
+              "fill": "#94A3B8"
+            },
+            {
+              "id": "login-footer-spacer",
+              "type": "frame",
+              "height": 280
+            },
+            {
+              "id": "login-copyright",
+              "type": "text",
+              "content": "© 2026 北京凯耀律师事务所",
+              "fontSize": 12,
+              "fill": "#475569"
+            }
+          ]
+        },
+        {
+          "id": "login-right",
+          "type": "frame",
+          "x": 648,
+          "y": 0,
+          "width": 792,
+          "height": 900,
+          "fill": "#FFFFFF",
+          "layout": "vertical",
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "id": "login-form",
+              "type": "frame",
+              "width": 440,
+              "layout": "vertical",
+              "gap": 20,
+              "padding": 8,
+              "children": [
+                {
+                  "id": "login-welcome",
+                  "type": "text",
+                  "content": "欢迎回来",
+                  "fontSize": 28,
+                  "fontWeight": 700,
+                  "fill": "$color.text"
+                },
+                {
+                  "id": "login-hint",
+                  "type": "text",
+                  "content": "请使用北京凯耀律师事务所内网合规账号登录",
+                  "fontSize": 14,
+                  "fill": "$color.muted"
+                },
+                {
+                  "id": "login-field-email",
+                  "type": "frame",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "id": "login-email-label",
+                      "type": "text",
+                      "content": "邮箱 / 账号",
+                      "fontSize": 13,
+                      "fill": "$color.muted"
+                    },
+                    {
+                      "id": "login-email",
+                      "type": "frame",
+                      "width": 440,
+                      "height": 44,
+                      "fill": "#F1F5F9",
+                      "cornerRadius": 8,
+                      "stroke": {
+                        "fill": "$color.border",
+                        "thickness": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "login-pwd-row",
+                  "type": "frame",
+                  "layout": "horizontal",
+                  "justifyContent": "space_between",
+                  "width": 440,
+                  "children": [
+                    {
+                      "id": "login-pwd-label",
+                      "type": "text",
+                      "content": "登录密码",
+                      "fontSize": 13,
+                      "fill": "$color.muted"
+                    },
+                    {
+                      "id": "login-forgot",
+                      "type": "text",
+                      "content": "忘记密码?",
+                      "fontSize": 13,
+                      "fill": "$color.primary"
+                    }
+                  ]
+                },
+                {
+                  "id": "login-pwd",
+                  "type": "frame",
+                  "width": 440,
+                  "height": 44,
+                  "fill": "#F1F5F9",
+                  "cornerRadius": 8,
+                  "stroke": {
+                    "fill": "$color.border",
+                    "thickness": 1
+                  }
+                },
+                {
+                  "id": "login-notice",
+                  "type": "frame",
+                  "width": 440,
+                  "fill": "$color.warningBg",
+                  "cornerRadius": 8,
+                  "padding": 14,
+                  "gap": 8,
+                  "layout": "horizontal",
+                  "alignItems": "start",
+                  "stroke": {
+                    "fill": "#FDE68A",
+                    "thickness": 1
+                  },
+                  "children": [
+                    {
+                      "id": "login-notice-check",
+                      "type": "frame",
+                      "width": 18,
+                      "height": 18,
+                      "cornerRadius": 4,
+                      "stroke": {
+                        "fill": "$color.primary",
+                        "thickness": 2
+                      }
+                    },
+                    {
+                      "id": "login-notice-text",
+                      "type": "text",
+                      "content": "敏感数据保护：当前为非内网环境，\n登录后将记录 IP 与操作审计日志。",
+                      "fontSize": 12,
+                      "fill": "#92400E"
+                    }
+                  ]
+                },
+                {
+                  "id": "login-btn",
+                  "type": "frame",
+                  "width": 440,
+                  "height": 48,
+                  "fill": "$color.primary",
+                  "cornerRadius": 8,
+                  "layout": "vertical",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "login-btn-text",
+                      "type": "text",
+                      "content": "安全登录",
+                      "fontSize": 16,
+                      "fontWeight": 600,
+                      "fill": "#FFFFFF"
+                    }
+                  ]
+                },
+                {
+                  "id": "login-footer-links",
+                  "type": "frame",
+                  "width": 440,
+                  "layout": "horizontal",
+                  "justifyContent": "space_between",
+                  "children": [
+                    {
+                      "id": "login-support",
+                      "type": "text",
+                      "content": "技术支持：系统管理员",
+                      "fontSize": 12,
+                      "fill": "$color.muted"
+                    },
+                    {
+                      "id": "login-ca",
+                      "type": "text",
+                      "content": "安全说明",
+                      "fontSize": 12,
+                      "fill": "$color.primary"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page-dashboard",
+      "type": "frame",
+      "name": "02-工作台 /dashboard",
+      "x": 1600,
+      "y": 0,
+      "width": 1440,
+      "height": 900,
+      "fill": "$color.surface",
+      "children": [
+        {
+          "id": "dash-sidebar",
+          "type": "frame",
+          "x": 0,
+          "y": 0,
+          "width": 256,
+          "height": 900,
+          "fill": "$color.sidebar",
+          "layout": "vertical",
+          "padding": 20,
+          "gap": 4,
+          "children": [
+            {
+              "id": "dash-brand",
+              "type": "frame",
+              "layout": "vertical",
+              "gap": 8,
+              "padding": [
+                0,
+                0,
+                24,
+                0
+              ],
+              "children": [
+                {
+                  "id": "dash-logo",
+                  "type": "frame",
+                  "width": 216,
+                  "height": 80,
+                  "fill": "#FFFFFF",
+                  "cornerRadius": 8,
+                  "padding": 12,
+                  "layout": "vertical",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "dash-logo-img",
+                      "type": "frame",
+                      "width": 192,
+                      "height": 56,
+                      "fill": {
+                        "type": "image",
+                        "url": "./assets/kaiyao-logo.png",
+                        "mode": "fit"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "dash-brand-sub",
+                  "type": "text",
+                  "content": "案件管理系统",
+                  "fontSize": 11,
+                  "fill": "#94A3B8"
+                }
+              ]
+            },
+            {
+              "id": "nav-首页仪表盘",
+              "type": "frame",
+              "width": 224,
+              "height": 40,
+              "fill": "$color.primary",
+              "cornerRadius": 8,
+              "padding": [
+                0,
+                12
+              ],
+              "layout": "horizontal",
+              "alignItems": "center",
+              "gap": 10,
+              "children": [
+                {
+                  "id": "nav-t-首页仪表盘",
+                  "type": "text",
+                  "content": "首页仪表盘",
+                  "fontSize": 14,
+                  "fontWeight": 600,
+                  "fill": "#FFFFFF"
+                }
+              ]
+            },
+            {
+              "id": "nav-案件管理",
+              "type": "frame",
+              "width": 224,
+              "height": 40,
+              "fill": "transparent",
+              "cornerRadius": 8,
+              "padding": [
+                0,
+                12
+              ],
+              "layout": "horizontal",
+              "alignItems": "center",
+              "gap": 10,
+              "children": [
+                {
+                  "id": "nav-t-案件管理",
+                  "type": "text",
+                  "content": "案件管理",
+                  "fontSize": 14,
+                  "fontWeight": 400,
+                  "fill": "#94A3B8"
+                }
+              ]
+            },
+            {
+              "id": "nav-客户管理",
+              "type": "frame",
+              "width": 224,
+              "height": 40,
+              "fill": "transparent",
+              "cornerRadius": 8,
+              "padding": [
+                0,
+                12
+              ],
+              "layout": "horizontal",
+              "alignItems": "center",
+              "gap": 10,
+              "children": [
+                {
+                  "id": "nav-t-客户管理",
+                  "type": "text",
+                  "content": "客户管理",
+                  "fontSize": 14,
+                  "fontWeight": 400,
+                  "fill": "#94A3B8"
+                }
+              ]
+            },
+            {
+              "id": "nav-任务中心",
+              "type": "frame",
+              "width": 224,
+              "height": 40,
+              "fill": "transparent",
+              "cornerRadius": 8,
+              "padding": [
+                0,
+                12
+              ],
+              "layout": "horizontal",
+              "alignItems": "center",
+              "gap": 10,
+              "children": [
+                {
+                  "id": "nav-t-任务中心",
+                  "type": "text",
+                  "content": "任务中心",
+                  "fontSize": 14,
+                  "fontWeight": 400,
+                  "fill": "#94A3B8"
+                }
+              ]
+            },
+            {
+              "id": "nav-文档管理",
+              "type": "frame",
+              "width": 224,
+              "height": 40,
+              "fill": "transparent",
+              "cornerRadius": 8,
+              "padding": [
+                0,
+                12
+              ],
+              "layout": "horizontal",
+              "alignItems": "center",
+              "gap": 10,
+              "children": [
+                {
+                  "id": "nav-t-文档管理",
+                  "type": "text",
+                  "content": "文档管理",
+                  "fontSize": 14,
+                  "fontWeight": 400,
+                  "fill": "#94A3B8"
+                }
+              ]
+            },
+            {
+              "id": "nav-用户管理",
+              "type": "frame",
+              "width": 224,
+              "height": 40,
+              "fill": "transparent",
+              "cornerRadius": 8,
+              "padding": [
+                0,
+                12
+              ],
+              "layout": "horizontal",
+              "alignItems": "center",
+              "gap": 10,
+              "children": [
+                {
+                  "id": "nav-t-用户管理",
+                  "type": "text",
+                  "content": "用户管理",
+                  "fontSize": 14,
+                  "fontWeight": 400,
+                  "fill": "#94A3B8"
+                }
+              ]
+            },
+            {
+              "id": "dash-sidebar-spacer",
+              "type": "frame",
+              "height": 420
+            },
+            {
+              "id": "dash-user",
+              "type": "frame",
+              "layout": "horizontal",
+              "gap": 12,
+              "alignItems": "center",
+              "padding": 12,
+              "children": [
+                {
+                  "id": "dash-avatar",
+                  "type": "frame",
+                  "width": 40,
+                  "height": 40,
+                  "cornerRadius": 20,
+                  "fill": "$color.primary",
+                  "layout": "vertical",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "dash-avatar-t",
+                      "type": "text",
+                      "content": "管",
+                      "fontSize": 16,
+                      "fontWeight": 600,
+                      "fill": "#FFFFFF"
+                    }
+                  ]
+                },
+                {
+                  "id": "dash-user-info",
+                  "type": "frame",
+                  "layout": "vertical",
+                  "gap": 2,
+                  "children": [
+                    {
+                      "id": "dash-user-name",
+                      "type": "text",
+                      "content": "系统管理员",
+                      "fontSize": 13,
+                      "fontWeight": 600,
+                      "fill": "#FFFFFF"
+                    },
+                    {
+                      "id": "dash-user-dept",
+                      "type": "text",
+                      "content": "admin",
+                      "fontSize": 11,
+                      "fill": "#64748B"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dash-main",
+          "type": "frame",
+          "x": 256,
+          "y": 0,
+          "width": 1184,
+          "height": 900,
+          "layout": "vertical",
+          "padding": 24,
+          "gap": 20,
+          "children": [
+            {
+              "id": "dash-topbar",
+              "type": "frame",
+              "width": 1136,
+              "height": 48,
+              "layout": "horizontal",
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "id": "dash-search",
+                  "type": "frame",
+                  "width": 480,
+                  "height": 40,
+                  "fill": "$color.card",
+                  "cornerRadius": 20,
+                  "stroke": {
+                    "fill": "$color.border",
+                    "thickness": 1
+                  },
+                  "padding": [
+                    0,
+                    16
+                  ],
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "id": "dash-search-ph",
+                      "type": "text",
+                      "content": "搜索案件、客户、文档…",
+                      "fontSize": 14,
+                      "fill": "$color.muted"
+                    }
+                  ]
+                },
+                {
+                  "id": "dash-top-actions",
+                  "type": "frame",
+                  "layout": "horizontal",
+                  "gap": 16,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "dash-bell",
+                      "type": "text",
+                      "content": "通知 3",
+                      "fontSize": 14
+                    },
+                    {
+                      "id": "dash-settings",
+                      "type": "text",
+                      "content": "设置",
+                      "fontSize": 14
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "dash-page-title",
+              "type": "text",
+              "content": "北京凯耀律师事务所 · 工作台",
+              "fontSize": 22,
+              "fontWeight": 700,
+              "fill": "$color.text"
+            },
+            {
+              "id": "dash-stats",
+              "type": "frame",
+              "width": 1136,
+              "height": 112,
+              "layout": "horizontal",
+              "gap": 16,
+              "children": [
+                {
+                  "id": "stat-cases",
+                  "type": "frame",
+                  "width": 268,
+                  "height": 112,
+                  "fill": "$color.card",
+                  "cornerRadius": 12,
+                  "stroke": {
+                    "fill": "$color.border",
+                    "thickness": 1
+                  },
+                  "padding": 20,
+                  "layout": "horizontal",
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "stat-cases-info",
+                      "type": "frame",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "id": "stat-cases-title",
+                          "type": "text",
+                          "content": "案件总数",
+                          "fontSize": 13,
+                          "fill": "$color.muted"
+                        },
+                        {
+                          "id": "stat-cases-val",
+                          "type": "text",
+                          "content": "120",
+                          "fontSize": 28,
+                          "fontWeight": 700,
+                          "fill": "$color.primary"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "stat-cases-icon",
+                      "type": "frame",
+                      "width": 48,
+                      "height": 48,
+                      "cornerRadius": 10,
+                      "fill": "#EFF6FF"
+                    }
+                  ]
+                },
+                {
+                  "id": "stat-active",
+                  "type": "frame",
+                  "width": 268,
+                  "height": 112,
+                  "fill": "$color.card",
+                  "cornerRadius": 12,
+                  "stroke": {
+                    "fill": "$color.border",
+                    "thickness": 1
+                  },
+                  "padding": 20,
+                  "layout": "horizontal",
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "stat-active-info",
+                      "type": "frame",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "id": "stat-active-title",
+                          "type": "text",
+                          "content": "进行中",
+                          "fontSize": 13,
+                          "fill": "$color.muted"
+                        },
+                        {
+                          "id": "stat-active-val",
+                          "type": "text",
+                          "content": "86",
+                          "fontSize": 28,
+                          "fontWeight": 700,
+                          "fill": "$color.success"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "stat-active-icon",
+                      "type": "frame",
+                      "width": 48,
+                      "height": 48,
+                      "cornerRadius": 10,
+                      "fill": "#ECFDF5"
+                    }
+                  ]
+                },
+                {
+                  "id": "stat-overdue",
+                  "type": "frame",
+                  "width": 268,
+                  "height": 112,
+                  "fill": "$color.card",
+                  "cornerRadius": 12,
+                  "stroke": {
+                    "fill": "$color.border",
+                    "thickness": 1
+                  },
+                  "padding": 20,
+                  "layout": "horizontal",
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "stat-overdue-info",
+                      "type": "frame",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "id": "stat-overdue-title",
+                          "type": "text",
+                          "content": "逾期任务",
+                          "fontSize": 13,
+                          "fill": "$color.muted"
+                        },
+                        {
+                          "id": "stat-overdue-val",
+                          "type": "text",
+                          "content": "5",
+                          "fontSize": 28,
+                          "fontWeight": 700,
+                          "fill": "$color.danger"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "stat-overdue-icon",
+                      "type": "frame",
+                      "width": 48,
+                      "height": 48,
+                      "cornerRadius": 10,
+                      "fill": "#FEF2F2"
+                    }
+                  ]
+                },
+                {
+                  "id": "stat-today",
+                  "type": "frame",
+                  "width": 268,
+                  "height": 112,
+                  "fill": "$color.card",
+                  "cornerRadius": 12,
+                  "stroke": {
+                    "fill": "$color.border",
+                    "thickness": 1
+                  },
+                  "padding": 20,
+                  "layout": "horizontal",
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "stat-today-info",
+                      "type": "frame",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "id": "stat-today-title",
+                          "type": "text",
+                          "content": "今日任务",
+                          "fontSize": 13,
+                          "fill": "$color.muted"
+                        },
+                        {
+                          "id": "stat-today-val",
+                          "type": "text",
+                          "content": "8",
+                          "fontSize": 28,
+                          "fontWeight": 700,
+                          "fill": "$color.warning"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "stat-today-icon",
+                      "type": "frame",
+                      "width": 48,
+                      "height": 48,
+                      "cornerRadius": 10,
+                      "fill": "#FFFBEB"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "dash-content-row",
+              "type": "frame",
+              "width": 1136,
+              "height": 520,
+              "layout": "horizontal",
+              "gap": 20,
+              "children": [
+                {
+                  "id": "dash-schedule",
+                  "type": "frame",
+                  "width": 560,
+                  "height": 520,
+                  "fill": "$color.card",
+                  "cornerRadius": 12,
+                  "stroke": {
+                    "fill": "$color.border",
+                    "thickness": 1
+                  },
+                  "padding": 20,
+                  "layout": "vertical",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "id": "dash-schedule-head",
+                      "type": "frame",
+                      "layout": "horizontal",
+                      "justifyContent": "space_between",
+                      "width": 520,
+                      "children": [
+                        {
+                          "id": "dash-schedule-title",
+                          "type": "text",
+                          "content": "今日庭审与关键时限",
+                          "fontSize": 16,
+                          "fontWeight": 600
+                        },
+                        {
+                          "id": "dash-schedule-date",
+                          "type": "text",
+                          "content": "2026-07-05",
+                          "fontSize": 13,
+                          "fill": "$color.muted"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "sch-1",
+                      "type": "frame",
+                      "width": 520,
+                      "height": 72,
+                      "layout": "horizontal",
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "id": "sch-1-bar",
+                          "type": "frame",
+                          "width": 4,
+                          "height": 48,
+                          "fill": "$color.danger",
+                          "cornerRadius": 2
+                        },
+                        {
+                          "id": "sch-1-body",
+                          "type": "frame",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "id": "sch-1-row1",
+                              "type": "frame",
+                              "layout": "horizontal",
+                              "gap": 8,
+                              "children": [
+                                {
+                                  "id": "sch-1-time",
+                                  "type": "text",
+                                  "content": "09:30",
+                                  "fontSize": 12,
+                                  "fill": "$color.muted"
+                                },
+                                {
+                                  "id": "sch-1-tag",
+                                  "type": "text",
+                                  "content": "[开庭]",
+                                  "fontSize": 12,
+                                  "fontWeight": 600,
+                                  "fill": "$color.text"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "sch-1-title",
+                              "type": "text",
+                              "content": "某某合同纠纷案",
+                              "fontSize": 14,
+                              "fontWeight": 600,
+                              "fill": "$color.text"
+                            },
+                            {
+                              "id": "sch-1-sub",
+                              "type": "text",
+                              "content": "第三中级人民法院 · 待出庭",
+                              "fontSize": 12,
+                              "fill": "$color.muted"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "sch-2",
+                      "type": "frame",
+                      "width": 520,
+                      "height": 72,
+                      "layout": "horizontal",
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "id": "sch-2-bar",
+                          "type": "frame",
+                          "width": 4,
+                          "height": 48,
+                          "fill": "$color.warning",
+                          "cornerRadius": 2
+                        },
+                        {
+                          "id": "sch-2-body",
+                          "type": "frame",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "id": "sch-2-row1",
+                              "type": "frame",
+                              "layout": "horizontal",
+                              "gap": 8,
+                              "children": [
+                                {
+                                  "id": "sch-2-time",
+                                  "type": "text",
+                                  "content": "14:00",
+                                  "fontSize": 12,
+                                  "fill": "$color.muted"
+                                },
+                                {
+                                  "id": "sch-2-tag",
+                                  "type": "text",
+                                  "content": "[举证]",
+                                  "fontSize": 12,
+                                  "fontWeight": 600,
+                                  "fill": "$color.text"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "sch-2-title",
+                              "type": "text",
+                              "content": "劳动争议仲裁案",
+                              "fontSize": 14,
+                              "fontWeight": 600,
+                              "fill": "$color.text"
+                            },
+                            {
+                              "id": "sch-2-sub",
+                              "type": "text",
+                              "content": "举证期限今日截止",
+                              "fontSize": 12,
+                              "fill": "$color.muted"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "sch-3",
+                      "type": "frame",
+                      "width": 520,
+                      "height": 72,
+                      "layout": "horizontal",
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "id": "sch-3-bar",
+                          "type": "frame",
+                          "width": 4,
+                          "height": 48,
+                          "fill": "$color.primary",
+                          "cornerRadius": 2
+                        },
+                        {
+                          "id": "sch-3-body",
+                          "type": "frame",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "id": "sch-3-row1",
+                              "type": "frame",
+                              "layout": "horizontal",
+                              "gap": 8,
+                              "children": [
+                                {
+                                  "id": "sch-3-time",
+                                  "type": "text",
+                                  "content": "16:30",
+                                  "fontSize": 12,
+                                  "fill": "$color.muted"
+                                },
+                                {
+                                  "id": "sch-3-tag",
+                                  "type": "text",
+                                  "content": "[会议]",
+                                  "fontSize": 12,
+                                  "fontWeight": 600,
+                                  "fill": "$color.text"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "sch-3-title",
+                              "type": "text",
+                              "content": "团队协作会",
+                              "fontSize": 14,
+                              "fontWeight": 600,
+                              "fill": "$color.text"
+                            },
+                            {
+                              "id": "sch-3-sub",
+                              "type": "text",
+                              "content": "案件进展同步",
+                              "fontSize": 12,
+                              "fill": "$color.muted"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "dash-right-col",
+                  "type": "frame",
+                  "width": 556,
+                  "height": 520,
+                  "layout": "vertical",
+                  "gap": 20,
+                  "children": [
+                    {
+                      "id": "dash-quick",
+                      "type": "frame",
+                      "width": 556,
+                      "height": 200,
+                      "fill": "$color.sidebar",
+                      "cornerRadius": 12,
+                      "padding": 20,
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "id": "dash-quick-title",
+                          "type": "text",
+                          "content": "高频快捷发起",
+                          "fontSize": 16,
+                          "fontWeight": 600,
+                          "fill": "#FFFFFF"
+                        },
+                        {
+                          "id": "dash-quick-btns",
+                          "type": "frame",
+                          "layout": "horizontal",
+                          "gap": 12,
+                          "children": [
+                            {
+                              "id": "quick-case",
+                              "type": "frame",
+                              "width": 250,
+                              "height": 100,
+                              "fill": "#1E293B",
+                              "cornerRadius": 10,
+                              "padding": 16,
+                              "layout": "vertical",
+                              "gap": 6,
+                              "children": [
+                                {
+                                  "id": "qc-t",
+                                  "type": "text",
+                                  "content": "新建案件",
+                                  "fontSize": 15,
+                                  "fontWeight": 600,
+                                  "fill": "#FFFFFF"
+                                },
+                                {
+                                  "id": "qc-s",
+                                  "type": "text",
+                                  "content": "录入案件基础信息",
+                                  "fontSize": 12,
+                                  "fill": "#94A3B8"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "quick-doc",
+                              "type": "frame",
+                              "width": 250,
+                              "height": 100,
+                              "fill": "#1E293B",
+                              "cornerRadius": 10,
+                              "padding": 16,
+                              "layout": "vertical",
+                              "gap": 6,
+                              "children": [
+                                {
+                                  "id": "qd-t",
+                                  "type": "text",
+                                  "content": "上传文档",
+                                  "fontSize": 15,
+                                  "fontWeight": 600,
+                                  "fill": "#FFFFFF"
+                                },
+                                {
+                                  "id": "qd-s",
+                                  "type": "text",
+                                  "content": "关联案件并归档",
+                                  "fontSize": 12,
+                                  "fill": "#94A3B8"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "dash-recent",
+                      "type": "frame",
+                      "width": 556,
+                      "height": 300,
+                      "fill": "$color.card",
+                      "cornerRadius": 12,
+                      "stroke": {
+                        "fill": "$color.border",
+                        "thickness": 1
+                      },
+                      "padding": 20,
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "id": "dash-recent-title",
+                          "type": "text",
+                          "content": "最近访问文档",
+                          "fontSize": 16,
+                          "fontWeight": 600
+                        },
+                        {
+                          "id": "rf-1",
+                          "type": "frame",
+                          "layout": "horizontal",
+                          "justifyContent": "space_between",
+                          "width": 516,
+                          "children": [
+                            {
+                              "id": "rf-1-l",
+                              "type": "frame",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "id": "rf-1-case",
+                                  "type": "text",
+                                  "content": "CASE-2026-000012",
+                                  "fontSize": 11,
+                                  "fill": "$color.primary"
+                                },
+                                {
+                                  "id": "rf-1-name",
+                                  "type": "text",
+                                  "content": "起诉状终稿.pdf",
+                                  "fontSize": 14,
+                                  "fontWeight": 500
+                                }
+                              ]
+                            },
+                            {
+                              "id": "rf-1-time",
+                              "type": "text",
+                              "content": "2 小时前",
+                              "fontSize": 12,
+                              "fill": "$color.muted"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "rf-2",
+                          "type": "frame",
+                          "layout": "horizontal",
+                          "justifyContent": "space_between",
+                          "width": 516,
+                          "children": [
+                            {
+                              "id": "rf-2-l",
+                              "type": "frame",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "id": "rf-2-case",
+                                  "type": "text",
+                                  "content": "CASE-2026-000008",
+                                  "fontSize": 11,
+                                  "fill": "$color.primary"
+                                },
+                                {
+                                  "id": "rf-2-name",
+                                  "type": "text",
+                                  "content": "证据清单.xlsx",
+                                  "fontSize": 14,
+                                  "fontWeight": 500
+                                }
+                              ]
+                            },
+                            {
+                              "id": "rf-2-time",
+                              "type": "text",
+                              "content": "昨天",
+                              "fontSize": 12,
+                              "fill": "$color.muted"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "rf-3",
+                          "type": "frame",
+                          "layout": "horizontal",
+                          "justifyContent": "space_between",
+                          "width": 516,
+                          "children": [
+                            {
+                              "id": "rf-3-l",
+                              "type": "frame",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "id": "rf-3-case",
+                                  "type": "text",
+                                  "content": "CASE-2026-000003",
+                                  "fontSize": 11,
+                                  "fill": "$color.primary"
+                                },
+                                {
+                                  "id": "rf-3-name",
+                                  "type": "text",
+                                  "content": "授权委托书.docx",
+                                  "fontSize": 14,
+                                  "fontWeight": 500
+                                }
+                              ]
+                            },
+                            {
+                              "id": "rf-3-time",
+                              "type": "text",
+                              "content": "3 天前",
+                              "fontSize": 12,
+                              "fill": "$color.muted"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page-cases",
+      "type": "frame",
+      "name": "03-案件列表 /cases",
+      "x": 3200,
+      "y": 0,
+      "width": 1440,
+      "height": 900,
+      "fill": "$color.surface",
+      "children": [
+        {
+          "id": "cases-toolbar",
+          "type": "frame",
+          "x": 264,
+          "y": 24,
+          "width": 1152,
+          "height": 48,
+          "layout": "horizontal",
+          "gap": 12,
+          "children": [
+            {
+              "type": "text",
+              "content": "案件管理",
+              "fontSize": 22,
+              "fontWeight": 600
+            },
+            {
+              "type": "frame",
+              "width": 280,
+              "height": 36,
+              "fill": "#FFF",
+              "cornerRadius": 8,
+              "stroke": {
+                "fill": "$color.border",
+                "thickness": 1
+              }
+            },
+            {
+              "type": "text",
+              "content": "[状态▼] [类型▼]  [+ 新建案件]",
+              "fontSize": 13
+            }
+          ]
+        },
+        {
+          "id": "cases-table",
+          "type": "frame",
+          "x": 264,
+          "y": 88,
+          "width": 1152,
+          "height": 720,
+          "fill": "$color.card",
+          "cornerRadius": 8,
+          "stroke": {
+            "fill": "$color.border",
+            "thickness": 1
+          },
+          "padding": 16,
+          "children": [
+            {
+              "type": "text",
+              "content": "内部编号 | 法院案号 | 标题 | 类型 | 状态 | 主办律师 | 客户 | 庭审日期",
+              "fontSize": 13,
+              "fill": "$color.muted"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page-case-detail",
+      "type": "frame",
+      "name": "04-案件详情 /cases/[id]",
+      "x": 4800,
+      "y": 0,
+      "width": 1440,
+      "height": 900,
+      "fill": "$color.surface",
+      "children": [
+        {
+          "id": "case-detail-header",
+          "type": "frame",
+          "x": 264,
+          "y": 24,
+          "width": 1152,
+          "height": 80,
+          "children": [
+            {
+              "type": "text",
+              "content": "CASE-2026-000001 · 某某合同纠纷案",
+              "fontSize": 20,
+              "fontWeight": 600
+            },
+            {
+              "type": "text",
+              "content": "法院案号：(2026)沪0101民初1号    状态：[审理中▼]",
+              "fontSize": 13,
+              "fill": "$color.muted"
+            }
+          ]
+        },
+        {
+          "id": "case-tabs",
+          "type": "frame",
+          "x": 264,
+          "y": 108,
+          "width": 1152,
+          "height": 40,
+          "layout": "horizontal",
+          "gap": 24,
+          "children": [
+            {
+              "type": "text",
+              "content": "概览 | 成员 | 当事人 | 任务 | 文档 | 时间线",
+              "fontSize": 14,
+              "fill": "$color.primary"
+            }
+          ]
+        },
+        {
+          "id": "case-tab-body",
+          "type": "frame",
+          "x": 264,
+          "y": 160,
+          "width": 1152,
+          "height": 680,
+          "fill": "$color.card",
+          "cornerRadius": 8,
+          "stroke": {
+            "fill": "$color.border",
+            "thickness": 1
+          },
+          "padding": 24,
+          "children": [
+            {
+              "type": "text",
+              "content": "案件基础信息表单 + 状态流转\n（case_no 与 court_case_no 分字段）",
+              "fontSize": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page-clients",
+      "type": "frame",
+      "name": "05-客户管理 /clients",
+      "x": 6400,
+      "y": 0,
+      "width": 1440,
+      "height": 900,
+      "fill": "$color.surface",
+      "children": [
+        {
+          "type": "frame",
+          "x": 264,
+          "y": 24,
+          "width": 1152,
+          "height": 48,
+          "children": [
+            {
+              "type": "text",
+              "content": "客户管理    [搜索] [类型▼] [+ 新建客户]",
+              "fontSize": 18,
+              "fontWeight": 600
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "x": 264,
+          "y": 88,
+          "width": 1152,
+          "height": 720,
+          "fill": "$color.card",
+          "cornerRadius": 8,
+          "stroke": {
+            "fill": "$color.border",
+            "thickness": 1
+          },
+          "padding": 16,
+          "children": [
+            {
+              "type": "text",
+              "content": "名称 | 类型 | 电话 | 邮箱 | 关联案件",
+              "fontSize": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page-tasks",
+      "type": "frame",
+      "name": "06-任务中心 /tasks",
+      "x": 8000,
+      "y": 0,
+      "width": 1440,
+      "height": 900,
+      "fill": "$color.surface",
+      "children": [
+        {
+          "type": "frame",
+          "x": 264,
+          "y": 24,
+          "width": 1152,
+          "height": 48,
+          "children": [
+            {
+              "type": "text",
+              "content": "任务中心    [状态▼] [逾期] [日期范围]",
+              "fontSize": 18,
+              "fontWeight": 600
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "x": 264,
+          "y": 88,
+          "width": 1152,
+          "height": 720,
+          "fill": "$color.card",
+          "cornerRadius": 8,
+          "stroke": {
+            "fill": "$color.border",
+            "thickness": 1
+          },
+          "padding": 16,
+          "children": [
+            {
+              "type": "text",
+              "content": "标题 | 案件 | 负责人 | 优先级 | 截止日 | 状态 | 操作",
+              "fontSize": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page-documents",
+      "type": "frame",
+      "name": "07-文档管理 /documents",
+      "x": 9600,
+      "y": 0,
+      "width": 1440,
+      "height": 900,
+      "fill": "$color.surface",
+      "children": [
+        {
+          "type": "frame",
+          "x": 264,
+          "y": 24,
+          "width": 1152,
+          "height": 48,
+          "children": [
+            {
+              "type": "text",
+              "content": "文档管理    [类型▼] [搜索] [上传]",
+              "fontSize": 18,
+              "fontWeight": 600
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "x": 264,
+          "y": 88,
+          "width": 1152,
+          "height": 720,
+          "fill": "$color.card",
+          "cornerRadius": 8,
+          "stroke": {
+            "fill": "$color.border",
+            "thickness": 1
+          },
+          "padding": 16,
+          "children": [
+            {
+              "type": "text",
+              "content": "标题 | 类型 | 文件名 | 大小 | 所属案件 | 上传时间\n提示：单文件 ≤50MB",
+              "fontSize": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page-users",
+      "type": "frame",
+      "name": "08-用户管理 /users (admin)",
+      "x": 11200,
+      "y": 0,
+      "width": 1440,
+      "height": 900,
+      "fill": "$color.surface",
+      "children": [
+        {
+          "type": "frame",
+          "x": 264,
+          "y": 24,
+          "width": 1152,
+          "height": 48,
+          "children": [
+            {
+              "type": "text",
+              "content": "用户管理 (admin)    [+ 新建用户]",
+              "fontSize": 18,
+              "fontWeight": 600
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "x": 264,
+          "y": 88,
+          "width": 1152,
+          "height": 720,
+          "fill": "$color.card",
+          "cornerRadius": 8,
+          "stroke": {
+            "fill": "$color.border",
+            "thickness": 1
+          },
+          "padding": 16,
+          "children": [
+            {
+              "type": "text",
+              "content": "姓名 | 邮箱 | 角色 | 状态 | 最近登录 | 操作(编辑/重置密码)",
+              "fontSize": 13
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

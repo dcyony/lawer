@@ -2,6 +2,7 @@ package config
 
 import (
 	"os"
+	"strconv"
 )
 
 type Config struct {
@@ -11,6 +12,8 @@ type Config struct {
 	UploadDir       string
 	MaxUploadSizeMB string
 	JWTSecret       string
+	JWTAccessHours  int
+	JWTRefreshHours int
 	Database        DatabaseConfig
 }
 
@@ -31,6 +34,8 @@ func Load() Config {
 		UploadDir:       env("UPLOAD_DIR", "./uploads"),
 		MaxUploadSizeMB: env("MAX_UPLOAD_SIZE_MB", "50"),
 		JWTSecret:       env("JWT_SECRET", "change-me-in-production"),
+		JWTAccessHours:  envInt("JWT_ACCESS_HOURS", 2),
+		JWTRefreshHours: envInt("JWT_REFRESH_HOURS", 168),
 		Database: DatabaseConfig{
 			Host:     env("DATABASE_HOST", "localhost"),
 			Port:     env("DATABASE_PORT", "5432"),
@@ -48,5 +53,17 @@ func env(key string, fallback string) string {
 		return fallback
 	}
 	return value
+}
+
+func envInt(key string, fallback int) int {
+	value := os.Getenv(key)
+	if value == "" {
+		return fallback
+	}
+	parsed, err := strconv.Atoi(value)
+	if err != nil {
+		return fallback
+	}
+	return parsed
 }
 

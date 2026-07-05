@@ -84,7 +84,7 @@ http://localhost:8080/healthz
 1. 确认容器已启动：
 
 ```bash
-cd /mnt/d/space/law-project
+cd /mnt/d/space/lawer
 docker compose ps
 ```
 
@@ -104,3 +104,13 @@ Set-ExecutionPolicy -Scope Process Bypass
 ## 前端约束
 
 前端页面开发前，先使用 Pencil 完成主要页面原型设计；原型确认后再进入 Next.js 实现。
+
+### Pencil 原型（当前阶段）
+
+设计文件位于 `design/`：
+
+- `design/lawer-app.pen` — 8 个必做页面线框
+- `design/components.pen` — 可复用组件
+- `docs/frontend-pencil-brief.md` — 页面规格说明
+
+在 Cursor 中安装 [Pencil 扩展](https://docs.pencil.dev/getting-started/installation) 后，双击 `.pen` 文件即可打开画布编辑。

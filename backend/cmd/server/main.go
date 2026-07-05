@@ -26,6 +26,15 @@ func main() {
 		os.Exit(1)
 	}
 
+	if err := database.RunMigrations(db); err != nil {
+		log.Error("database migration failed", slog.String("error", err.Error()))
+		os.Exit(1)
+	}
+	if err := database.SeedAdmin(db); err != nil {
+		log.Error("database seed failed", slog.String("error", err.Error()))
+		os.Exit(1)
+	}
+
 	if err := os.MkdirAll(cfg.UploadDir, 0o755); err != nil {
 		log.Error("upload directory initialization failed", slog.String("error", err.Error()))
 		os.Exit(1)
