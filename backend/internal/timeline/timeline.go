@@ -5,11 +5,11 @@ import (
 	"strings"
 	"time"
 
-	"law-project/backend/internal/access"
-	"law-project/backend/internal/middleware"
-	"law-project/backend/internal/models"
-	"law-project/backend/pkg/apperr"
-	"law-project/backend/pkg/response"
+	"lawer/backend/internal/access"
+	"lawer/backend/internal/middleware"
+	"lawer/backend/internal/models"
+	"lawer/backend/pkg/apperr"
+	"lawer/backend/pkg/response"
 
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"

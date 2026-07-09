@@ -4,22 +4,22 @@ import (
 	"log/slog"
 	"strconv"
 
-	"law-project/backend/internal/audit"
-	"law-project/backend/internal/audithandler"
-	"law-project/backend/internal/auth"
-	"law-project/backend/internal/casepkg"
-	"law-project/backend/internal/client"
-	"law-project/backend/internal/config"
-	"law-project/backend/internal/dashboard"
-	"law-project/backend/internal/document"
-	"law-project/backend/internal/health"
-	"law-project/backend/internal/middleware"
-	"law-project/backend/internal/models"
-	"law-project/backend/internal/party"
-	"law-project/backend/internal/task"
-	"law-project/backend/internal/timeline"
-	"law-project/backend/internal/user"
-	jwtpkg "law-project/backend/pkg/jwt"
+	"lawer/backend/internal/audit"
+	"lawer/backend/internal/audithandler"
+	"lawer/backend/internal/auth"
+	"lawer/backend/internal/casepkg"
+	"lawer/backend/internal/debtor"
+	"lawer/backend/internal/config"
+	"lawer/backend/internal/dashboard"
+	"lawer/backend/internal/document"
+	"lawer/backend/internal/health"
+	"lawer/backend/internal/middleware"
+	"lawer/backend/internal/models"
+	"lawer/backend/internal/party"
+	"lawer/backend/internal/task"
+	"lawer/backend/internal/timeline"
+	"lawer/backend/internal/user"
+	jwtpkg "lawer/backend/pkg/jwt"
 
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
@@ -56,8 +56,8 @@ func New(deps Dependencies) *gin.Engine {
 	caseService := casepkg.NewService(deps.DB, auditService)
 	caseHandler := casepkg.NewHandler(caseService)
 
-	clientService := client.NewService(deps.DB)
-	clientHandler := client.NewHandler(clientService)
+	debtorService := debtor.NewService(deps.DB)
+	debtorHandler := debtor.NewHandler(debtorService)
 
 	partyService := party.NewService(deps.DB)
 	partyHandler := party.NewHandler(partyService)
@@ -107,9 +107,24 @@ func New(deps Dependencies) *gin.Engine {
 		{
 			cases.GET("", caseHandler.List)
 			cases.POST("", caseHandler.Create)
+			cases.GET("/import-template", middleware.RequireRoles(models.RoleAdmin), caseHandler.ImportTemplate)
+			cases.POST("/import-preview", middleware.RequireRoles(models.RoleAdmin), caseHandler.ImportPreview)
+			cases.POST("/import", middleware.RequireRoles(models.RoleAdmin), caseHandler.Import)
+			cases.GET("/import-batches", middleware.RequireRoles(models.RoleAdmin), caseHandler.ListImportBatches)
+			cases.POST("/batch-close", middleware.RequireRoles(models.RoleAdmin), caseHandler.BatchClose)
+			cases.POST("/batch-assign", middleware.RequireRoles(models.RoleAdmin), caseHandler.BatchAssign)
+			cases.PATCH("/repayment-installments/:id", caseHandler.RecordInstallmentPayment)
+
 			cases.GET("/:id", caseHandler.Get)
 			cases.PUT("/:id", caseHandler.Update)
 			cases.DELETE("/:id", caseHandler.Delete)
+			cases.POST("/:id/transitions", caseHandler.Transition)
+			cases.GET("/:id/communications", caseHandler.ListCommunications)
+			cases.POST("/:id/communications", caseHandler.CreateCommunication)
+			cases.GET("/:id/mediations", caseHandler.ListMediations)
+			cases.GET("/:id/repayment-plans", caseHandler.ListRepaymentPlans)
+			cases.POST("/:id/repayment-plans", caseHandler.CreateRepaymentPlan)
+			cases.GET("/:id/enforcements", caseHandler.ListEnforcements)
 
 			cases.GET("/:id/members", caseHandler.ListMembers)
 			cases.POST("/:id/members", caseHandler.AddMember)
@@ -129,11 +144,11 @@ func New(deps Dependencies) *gin.Engine {
 			cases.POST("/:id/documents", documentHandler.Upload)
 		}
 
-		protected.GET("/clients", clientHandler.List)
-		protected.POST("/clients", clientHandler.Create)
-		protected.GET("/clients/:id", clientHandler.Get)
-		protected.PUT("/clients/:id", clientHandler.Update)
-		protected.DELETE("/clients/:id", clientHandler.Delete)
+		protected.GET("/debtors", debtorHandler.List)
+		protected.POST("/debtors", debtorHandler.Create)
+		protected.GET("/debtors/:id", debtorHandler.Get)
+		protected.PUT("/debtors/:id", debtorHandler.Update)
+		protected.DELETE("/debtors/:id", debtorHandler.Delete)
 
 		protected.PUT("/parties/:id", partyHandler.Update)
 		protected.DELETE("/parties/:id", partyHandler.Delete)

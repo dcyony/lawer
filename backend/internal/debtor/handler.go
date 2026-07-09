@@ -1,10 +1,10 @@
-package client
+package debtor
 
 import (
 	"strconv"
 
-	"law-project/backend/internal/middleware"
-	"law-project/backend/pkg/response"
+	"lawer/backend/internal/middleware"
+	"lawer/backend/pkg/response"
 
 	"github.com/gin-gonic/gin"
 )
@@ -21,7 +21,7 @@ func (h *Handler) List(c *gin.Context) {
 	page, _ := strconv.Atoi(c.DefaultQuery("page", "1"))
 	pageSize, _ := strconv.Atoi(c.DefaultQuery("page_size", "20"))
 	result, err := h.service.List(ListQuery{
-		Page: page, PageSize: pageSize, Keyword: c.Query("keyword"), ClientType: c.Query("client_type"),
+		Page: page, PageSize: pageSize, Keyword: c.Query("keyword"), DebtorType: c.Query("debtor_type"),
 	})
 	if err != nil {
 		middleware.HandleError(c, err)
@@ -64,7 +64,7 @@ func (h *Handler) Update(c *gin.Context) {
 		response.Error(c, 400, 40001, "invalid id", nil)
 		return
 	}
-	var req UpsertRequest
+	var req UpdateRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		response.Error(c, 400, 40001, "invalid request", nil)
 		return

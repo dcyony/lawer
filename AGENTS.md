@@ -9,6 +9,7 @@
 - 后端使用 Go + Gin + GORM + PostgreSQL。
 - 前端使用 Next.js + TypeScript。
 - 部署使用 Docker Compose。
+- **本地开发环境统一在 WSL 中使用 Docker Compose 部署与验证**；项目根目录为 `/mnt/d/space/lawer`（Windows 路径 `D:\space\lawer`）。
 - 文件存储第一版使用本地磁盘。
 - 数据库迁移使用 `golang-migrate`。
 - 后端日志使用 Go `slog` 或 `zap`。
@@ -72,3 +73,17 @@
 - 新增核心接口时同步更新 `docs/api-contract.md`。
 - 新增或调整表结构时同步更新 `docs/database-schema.md`。
 - 开发阶段按 `docs/development-plan.md` 的里程碑推进。
+
+## 本地开发与发布
+
+- 本地环境使用 **WSL + Docker Compose**；所有 `docker compose` 命令在 WSL 内、项目根目录 `/mnt/d/space/lawer` 执行。
+- 功能开发完成后必须重新构建镜像并发布：
+  ```bash
+  cd /mnt/d/space/lawer
+  docker compose up -d --build
+  ```
+- 仅改动后端或前端时可只重建对应服务：
+  ```bash
+  docker compose up -d --build backend frontend
+  ```
+- 发布后在 Windows 访问 `http://127.0.0.1:3000`（前端）、`http://127.0.0.1:8080/healthz`（后端）验收。

@@ -3,8 +3,8 @@ package access
 import (
 	"errors"
 
-	"law-project/backend/internal/models"
-	"law-project/backend/pkg/apperr"
+	"lawer/backend/internal/models"
+	"lawer/backend/pkg/apperr"
 
 	"gorm.io/gorm"
 )
@@ -35,10 +35,6 @@ func CanWriteCase(db *gorm.DB, caseID, userID int64, roles []string) (bool, erro
 	if models.UserIsAdmin(roles) {
 		return true, nil
 	}
-	if models.UserHasRole(roles, models.RoleViewer) {
-		return false, nil
-	}
-
 	var c models.Case
 	if err := db.Select("id", "lead_lawyer_id").First(&c, caseID).Error; err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {

@@ -87,7 +87,7 @@ Frontend container
 ## 目录结构
 
 ```text
-law-project/
+lawer/
   backend/
     cmd/
       server/
@@ -195,7 +195,8 @@ law-project/
 
 - admin 可以管理用户。
 - disabled 用户无法登录。
-- viewer 无法访问用户管理接口。
+- partner_lawyer 无法访问用户管理接口。
+- 合作律师仅可见被加入为案件成员的案件。
 
 ### M4：案件核心
 

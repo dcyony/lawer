@@ -27,18 +27,27 @@ disabled
 admin
 lawyer
 assistant
-viewer
+partner_lawyer
 ```
+
+展示名称：系统管理员 / 在职律师 / 助理 / 合作律师
 
 ### 案件状态
 
 ```text
-consulting
-filing
+pending_assignment
+assigned
+communicating
+mediation_success
+litigation
+filed
 trial
-mediation
+awaiting_judgment
 judgment
-enforcement
+repayment_monitoring
+enforcement_pending
+enforcement_filed
+enforcing
 closed
 archived
 ```
@@ -46,10 +55,14 @@ archived
 推荐状态流转：
 
 ```text
-consulting -> filing -> trial -> mediation -> judgment -> enforcement -> closed
+pending_assignment -> assigned -> communicating
+communicating -> mediation_success | litigation
+mediation_success -> repayment_monitoring
+litigation -> filed -> trial -> mediation_success | awaiting_judgment
+awaiting_judgment -> judgment -> repayment_monitoring | closed
+repayment_monitoring -> closed | enforcement_pending -> enforcement_filed -> enforcing -> closed
+closed -> archived
 ```
-
-`archived` 用于归档，可从 `closed` 转入。
 
 ### 案件成员角色
 
@@ -128,7 +141,7 @@ create index idx_users_status on users(status);
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | id | bigserial pk | 角色 ID |
-| code | varchar(32), unique | admin / lawyer / assistant / viewer |
+| code | varchar(32), unique | admin / lawyer / assistant / partner_lawyer |
 | name | varchar(64) | 展示名称 |
 | created_at | timestamptz | 创建时间 |
 | updated_at | timestamptz | 更新时间 |
@@ -149,15 +162,17 @@ create index idx_users_status on users(status);
 unique(user_id, role_id)
 ```
 
-### clients
+### debtors
 
-客户档案表。
+债务人档案表（原 clients 表，迁移 000004 重命名）。
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | bigserial pk | 客户 ID |
-| name | varchar(128) | 客户名称 |
-| client_type | varchar(32) | individual / company |
+| id | bigserial pk | 债务人 ID |
+| debtor_no | varchar(64), nullable | 债务人编号（与导入一致，唯一） |
+| name | varchar(128) | 债务人名称 |
+| debtor_type | varchar(32) | individual（个人）/ company（公司） |
+| credit_status | varchar(32) | normal / dishonest（失信） |
 | phone | varchar(32), nullable | 电话 |
 | email | varchar(128), nullable | 邮箱 |
 | id_number | varchar(64), nullable | 证件号/统一社会信用代码 |
@@ -172,8 +187,9 @@ unique(user_id, role_id)
 索引：
 
 ```sql
-create index idx_clients_name on clients(name);
-create index idx_clients_phone on clients(phone);
+create index idx_debtors_name on debtors(name);
+create index idx_debtors_phone on debtors(phone);
+create unique index idx_debtors_debtor_no on debtors(debtor_no) where deleted_at is null and debtor_no is not null;
 ```
 
 ### cases
@@ -195,7 +211,7 @@ create index idx_clients_phone on clients(phone);
 | trial_date | timestamptz, nullable | 开庭时间 |
 | closed_at | timestamptz, nullable | 结案时间 |
 | lead_lawyer_id | bigint fk users.id, nullable | 主办律师 |
-| client_id | bigint fk clients.id, nullable | 客户 |
+| debtor_id | bigint fk debtors.id, nullable | 债务人 |
 | description | text, nullable | 案情摘要 |
 | created_by | bigint fk users.id | 创建人 |
 | updated_by | bigint fk users.id | 更新人 |
@@ -208,7 +224,7 @@ create index idx_clients_phone on clients(phone);
 ```sql
 create unique index idx_cases_case_no on cases(case_no) where deleted_at is null;
 create index idx_cases_status on cases(status);
-create index idx_cases_client_id on cases(client_id);
+create index idx_cases_debtor_id on cases(debtor_id);
 create index idx_cases_lead_lawyer_id on cases(lead_lawyer_id);
 create index idx_cases_trial_date on cases(trial_date);
 create index idx_cases_created_at on cases(created_at);

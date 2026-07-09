@@ -10,10 +10,10 @@ import (
 	"syscall"
 	"time"
 
-	"law-project/backend/internal/config"
-	"law-project/backend/internal/database"
-	"law-project/backend/internal/router"
-	"law-project/backend/pkg/logger"
+	"lawer/backend/internal/config"
+	"lawer/backend/internal/database"
+	"lawer/backend/internal/router"
+	"lawer/backend/pkg/logger"
 )
 
 func main() {

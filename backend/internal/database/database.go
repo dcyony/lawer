@@ -3,7 +3,7 @@ package database
 import (
 	"fmt"
 
-	"law-project/backend/internal/config"
+	"lawer/backend/internal/config"
 
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"

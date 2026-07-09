@@ -6,7 +6,7 @@ import (
 	"sort"
 	"strings"
 
-	"law-project/backend/migrations"
+	"lawer/backend/migrations"
 
 	"gorm.io/gorm"
 )

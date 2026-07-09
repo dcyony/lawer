@@ -3,8 +3,8 @@ package user
 import (
 	"strconv"
 
-	"law-project/backend/internal/middleware"
-	"law-project/backend/pkg/response"
+	"lawer/backend/internal/middleware"
+	"lawer/backend/pkg/response"
 
 	"github.com/gin-gonic/gin"
 )

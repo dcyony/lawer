@@ -178,13 +178,24 @@ role
 - `court_case_no` 是法院案号，可以为空。
 - 两者必须分开存储和展示。
 
-案件状态流转：
+案件状态流转（14 态业务工作流）：
 
 ```text
-consulting -> filing -> trial -> mediation -> judgment -> enforcement -> closed -> archived
+pending_assignment -> assigned -> communicating
+communicating -> mediation_success | litigation
+mediation_success -> repayment_monitoring
+litigation -> filed -> trial
+trial -> mediation_success | awaiting_judgment
+awaiting_judgment -> judgment
+judgment -> repayment_monitoring | closed
+repayment_monitoring -> closed | enforcement_pending
+enforcement_pending -> enforcement_filed -> enforcing -> closed
+closed -> archived
 ```
 
-状态流转由后端校验。
+状态代码与中文：待分配 / 已分配 / 沟通中 / 调解成功 / 起诉中 / 立案成功 / 开庭 / 待判决 / 判决 / 还款监控 / 待申请执行 / 执行立案 / 执行中 / 结案 / 归档
+
+状态流转由后端 FSM 校验；详情接口返回 `available_actions` 供前端展示操作按钮。
 
 ### GET /cases
 
@@ -197,7 +208,9 @@ keyword
 status
 case_type
 lead_lawyer_id
-client_id
+debtor_id
+import_batch_id
+source
 trial_date_from
 trial_date_to
 ```
@@ -219,7 +232,7 @@ trial_date_to
     "id": 2,
     "name": "张律师"
   },
-  "client": {
+  "debtor": {
     "id": 1,
     "name": "上海某某公司"
   },
@@ -244,14 +257,94 @@ trial_date_to
   "filing_date": "2026-07-01",
   "trial_date": "2026-08-01T09:30:00+08:00",
   "lead_lawyer_id": 2,
-  "client_id": 1,
+  "debtor_id": 1,
   "description": "案件摘要"
 }
 ```
 
 ### GET /cases/:id
 
-返回案件详情，包括客户、当事人、成员、最近任务、最近文档和时间线摘要。
+返回案件详情，包括 `available_actions`、客户、当事人、成员、最近任务、最近文档和时间线摘要。
+
+### POST /cases/:id/transitions
+
+状态流转（按 `action` 执行，后端校验 FSM 与角色权限）。
+
+请求示例：
+
+```json
+{
+  "action": "filing_approved",
+  "court_case_no": "(2026)沪0101民初1号",
+  "court_name": "上海市黄浦区人民法院",
+  "filing_date": "2026-07-01"
+}
+```
+
+`action` 枚举：`start_communicating`、`mediation_success`、`start_litigation`、`filing_approved`、`start_trial`、`trial_mediation_success`、`trial_mediation_failed`、`record_judgment`、`create_repayment_plan`、`complete_repayment`、`start_enforcement`、`enforcement_filed`、`start_enforcing`、`enforcement_close`、`archive`
+
+### POST /cases/import-preview
+
+Excel 导入预览（admin，不写库）。返回每行债务人匹配动作、警告及汇总统计。
+
+### POST /cases/import
+
+Excel 批量导入（admin）。multipart `file` 字段。建议先调用 preview 确认后再导入。
+
+导入债务人规则：
+
+- 按 **债务人编号**（trim + 大写）唯一匹配；兼容旧列名「客户号」
+- 不存在则创建；已存在则关联，**名称不一致仅警告不阻断**
+- 不再单独创建 `parties` 被告记录，案件当事人信息来自关联债务人
+- 同一债务人可有多条同类型案件
+
+响应含 `debtor_summary`：`debtors_created`、`debtors_linked`、`name_mismatch_warnings`、`placeholder_names`
+
+### GET /cases/import-template
+
+下载导入模板（admin）。模板列含：序号、债务人编号、债务人名称、债务人类型、案件类型等。
+
+导入时按「债务人编号」匹配已有债务人；不存在则自动创建，编号原样保存。名称优先使用「债务人名称」列，未填时默认 `债务人-{编号}`；类型未填时默认「个人」。旧模板列名（客户号/客户名称/对方当事人姓名）仍兼容。
+
+### GET /cases/import-batches
+
+导入批次列表（admin）。
+
+### POST /cases/batch-assign
+
+批量分配助理与执行律师（admin）。
+
+```json
+{
+  "case_ids": [1, 2],
+  "assistant_id": 3,
+  "lead_lawyer_id": 4
+}
+```
+
+### POST /cases/batch-close
+
+批量结案（admin）。
+
+### GET/POST /cases/:id/communications
+
+沟通记录列表 / 新增。
+
+### GET /cases/:id/mediations
+
+调解记录列表。
+
+### GET/POST /cases/:id/repayment-plans
+
+还款计划列表 / 创建。
+
+### PATCH /cases/repayment-installments/:id
+
+登记某期还款。
+
+### GET /cases/:id/enforcements
+
+执行记录列表。
 
 ### PUT /cases/:id
 
@@ -292,9 +385,9 @@ trial_date_to
 
 移除案件成员。
 
-## Clients
+## Debtors
 
-### GET /clients
+### GET /debtors
 
 查询参数：
 
@@ -302,36 +395,99 @@ trial_date_to
 page
 page_size
 keyword
-client_type
+debtor_type
 ```
 
-### POST /clients
+### POST /debtors
 
 请求：
 
 ```json
 {
-  "name": "上海某某公司",
-  "client_type": "company",
-  "phone": "021-12345678",
-  "email": "contact@example.com",
-  "id_number": "91310000XXXXXXXXXX",
+  "debtor_no": "D20260001",
+  "name": "张三",
+  "debtor_type": "individual",
+  "phone": "13800000000",
+  "email": "zhang@example.com",
+  "id_number": "310101199001011234",
   "address": "上海市...",
-  "notes": "重点客户"
+  "notes": "备注"
 }
 ```
 
-### GET /clients/:id
+字段说明：
 
-获取客户详情和关联案件摘要。
+- `debtor_no`：债务人编号，创建后不可修改；与 Excel 导入「债务人编号」列保持一致，系统内唯一。
+- `debtor_type`：`individual`（个人）或 `company`（公司）；导入模板可填「个人」「公司」，未填默认个人。
 
-### PUT /clients/:id
+响应 `DebtorItem` 包含 `debtor_no`、`name`、`debtor_type` 及联系方式字段。
 
-更新客户信息。
+### GET /debtors/:id
 
-### DELETE /clients/:id
+返回债务人详情，含关联案件与导入批次汇总。
 
-软删除客户。有关联未结案件时应禁止删除。
+响应 `DebtorDetail` 在 `DebtorItem` 基础上扩展：
+
+```json
+{
+  "id": 1,
+  "debtor_no": "D20260001",
+  "name": "张三",
+  "debtor_type": "individual",
+  "credit_status": "normal",
+  "case_count": 3,
+  "cases": [
+    {
+      "id": 10,
+      "case_no": "CASE-2026-000010",
+      "title": "借款合同纠纷",
+      "case_type": "loan",
+      "status": "in_progress",
+      "source": "import",
+      "created_at": "2026-01-15T10:00:00+08:00",
+      "import_batch": {
+        "id": 2,
+        "batch_no": "BATCH-2026-000002",
+        "file_name": "cases-jan.xlsx",
+        "imported_at": "2026-01-15T09:30:00+08:00"
+      }
+    }
+  ],
+  "import_batches": [
+    {
+      "id": 2,
+      "batch_no": "BATCH-2026-000002",
+      "file_name": "cases-jan.xlsx",
+      "imported_at": "2026-01-15T09:30:00+08:00",
+      "case_count": 2
+    }
+  ]
+}
+```
+
+说明：
+
+- `case_count`：该债务人关联案件总数。
+- `cases`：按创建时间倒序，最多返回 100 条；每条可含嵌套 `import_batch`（手动创建案件无此字段）。
+- `import_batches`：从关联案件中聚合的导入批次列表，含该批次下本债务人的案件数 `case_count`，按导入时间倒序。
+
+### PUT /debtors/:id
+
+更新债务人信息（不含 `debtor_no`，编号创建后锁定）。
+
+请求体：
+
+```json
+{
+  "name": "张三",
+  "debtor_type": "individual",
+  "phone": "13800000000"
+}
+```
+
+### DELETE /debtors/:id
+
+软删除债务人。有关联未结案件时应禁止删除。
 
 ## Parties
 

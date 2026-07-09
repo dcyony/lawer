@@ -3,9 +3,9 @@ package party
 import (
 	"strconv"
 
-	"law-project/backend/internal/middleware"
-	"law-project/backend/pkg/apperr"
-	"law-project/backend/pkg/response"
+	"lawer/backend/internal/middleware"
+	"lawer/backend/pkg/apperr"
+	"lawer/backend/pkg/response"
 
 	"github.com/gin-gonic/gin"
 )

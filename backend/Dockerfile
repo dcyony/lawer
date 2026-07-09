@@ -1,6 +1,7 @@
 FROM golang:1.22-alpine AS builder
 
 ENV GOPROXY=https://goproxy.cn,direct
+ENV GOTOOLCHAIN=auto
 
 WORKDIR /src
 

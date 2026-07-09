@@ -32,47 +32,61 @@ type User struct {
 
 func (User) TableName() string { return "users" }
 
-type Client struct {
+type Debtor struct {
 	ID         int64          `gorm:"primaryKey" json:"id"`
 	Name       string         `gorm:"size:128" json:"name"`
-	ClientType string         `gorm:"size:32" json:"client_type"`
+	DebtorType string         `gorm:"size:32" json:"debtor_type"`
+	DebtorNo   *string        `gorm:"size:64" json:"debtor_no,omitempty"`
 	Phone      *string        `gorm:"size:32" json:"phone,omitempty"`
 	Email      *string        `gorm:"size:128" json:"email,omitempty"`
 	IDNumber   *string        `gorm:"size:64" json:"id_number,omitempty"`
-	Address    *string        `gorm:"size:255" json:"address,omitempty"`
-	Notes      *string        `json:"notes,omitempty"`
-	CreatedBy  int64          `json:"created_by"`
+	Address      *string        `gorm:"size:255" json:"address,omitempty"`
+	Notes        *string        `json:"notes,omitempty"`
+	CreditStatus string         `gorm:"size:32;not null;default:normal" json:"credit_status"`
+	CreatedBy    int64          `json:"created_by"`
 	UpdatedBy  int64          `json:"updated_by"`
 	CreatedAt  time.Time      `json:"created_at"`
 	UpdatedAt  time.Time      `json:"updated_at"`
 	DeletedAt  gorm.DeletedAt `gorm:"index" json:"-"`
 }
 
-func (Client) TableName() string { return "clients" }
+func (Debtor) TableName() string { return "debtors" }
 
 type Case struct {
-	ID            int64          `gorm:"primaryKey" json:"id"`
-	CaseNo        string         `gorm:"size:64" json:"case_no"`
-	CourtCaseNo   *string        `gorm:"size:128" json:"court_case_no,omitempty"`
-	Title         string         `gorm:"size:255" json:"title"`
-	CaseType      string         `gorm:"size:64" json:"case_type"`
-	CauseOfAction *string        `gorm:"size:128" json:"cause_of_action,omitempty"`
-	Status        string         `gorm:"size:32" json:"status"`
-	CourtName     *string        `gorm:"size:128" json:"court_name,omitempty"`
-	JudgeName     *string        `gorm:"size:64" json:"judge_name,omitempty"`
-	FilingDate    *time.Time     `gorm:"type:date" json:"filing_date,omitempty"`
-	TrialDate     *time.Time     `json:"trial_date,omitempty"`
-	ClosedAt      *time.Time     `json:"closed_at,omitempty"`
-	LeadLawyerID  *int64         `json:"lead_lawyer_id,omitempty"`
-	ClientID      *int64         `json:"client_id,omitempty"`
-	Description   *string        `json:"description,omitempty"`
-	CreatedBy     int64          `json:"created_by"`
-	UpdatedBy     int64          `json:"updated_by"`
-	CreatedAt     time.Time      `json:"created_at"`
-	UpdatedAt     time.Time      `json:"updated_at"`
-	DeletedAt     gorm.DeletedAt `gorm:"index" json:"-"`
-	LeadLawyer    *User          `gorm:"foreignKey:LeadLawyerID" json:"lead_lawyer,omitempty"`
-	Client        *Client        `gorm:"foreignKey:ClientID" json:"client,omitempty"`
+	ID               int64            `gorm:"primaryKey" json:"id"`
+	CaseNo           string           `gorm:"size:64" json:"case_no"`
+	CourtCaseNo      *string          `gorm:"size:128" json:"court_case_no,omitempty"`
+	Title            string           `gorm:"size:255" json:"title"`
+	CaseType         string           `gorm:"size:64" json:"case_type"`
+	CauseOfAction    *string          `gorm:"size:128" json:"cause_of_action,omitempty"`
+	Status           string           `gorm:"size:32" json:"status"`
+	CourtName        *string          `gorm:"size:128" json:"court_name,omitempty"`
+	JudgeName        *string          `gorm:"size:64" json:"judge_name,omitempty"`
+	FilingDate       *time.Time       `gorm:"type:date" json:"filing_date,omitempty"`
+	TrialDate        *time.Time       `json:"trial_date,omitempty"`
+	ClosedAt         *time.Time       `json:"closed_at,omitempty"`
+	LeadLawyerID     *int64           `json:"lead_lawyer_id,omitempty"`
+	DebtorID         *int64           `json:"debtor_id,omitempty"`
+	ImportBatchID    *int64           `json:"import_batch_id,omitempty"`
+	Source           string           `gorm:"size:16;not null;default:manual" json:"source"`
+	ProxyStage       *string          `gorm:"size:64" json:"proxy_stage,omitempty"`
+	EntrustedAt      *time.Time       `gorm:"type:date" json:"entrusted_at,omitempty"`
+	OverdueDays      *int             `json:"overdue_days,omitempty"`
+	BaseAgencyFee    *float64         `gorm:"type:numeric(12,2)" json:"base_agency_fee,omitempty"`
+	AgencyFeeRate    *float64         `gorm:"type:numeric(8,4)" json:"agency_fee_rate,omitempty"`
+	ProxyLawyerName  *string          `gorm:"size:64" json:"proxy_lawyer_name,omitempty"`
+	ProxyLawyerPhone *string          `gorm:"size:32" json:"proxy_lawyer_phone,omitempty"`
+	Description      *string          `json:"description,omitempty"`
+	CreatedBy        int64            `json:"created_by"`
+	UpdatedBy        int64            `json:"updated_by"`
+	CreatedAt        time.Time        `json:"created_at"`
+	UpdatedAt        time.Time        `json:"updated_at"`
+	DeletedAt        gorm.DeletedAt   `gorm:"index" json:"-"`
+	LeadLawyer       *User            `gorm:"foreignKey:LeadLawyerID" json:"lead_lawyer,omitempty"`
+	Debtor           *Debtor          `gorm:"foreignKey:DebtorID" json:"debtor,omitempty"`
+	ImportBatch      *CaseImportBatch `gorm:"foreignKey:ImportBatchID" json:"import_batch,omitempty"`
+	Parties          []Party          `gorm:"foreignKey:CaseID" json:"parties,omitempty"`
+	Members          []CaseMember     `gorm:"foreignKey:CaseID" json:"members,omitempty"`
 }
 
 func (Case) TableName() string { return "cases" }
@@ -100,6 +114,7 @@ type Party struct {
 	IDNumber       *string        `gorm:"size:64" json:"id_number,omitempty"`
 	Address        *string        `gorm:"size:255" json:"address,omitempty"`
 	Representative *string        `gorm:"size:128" json:"representative,omitempty"`
+	CreditStatus   string         `gorm:"size:32;not null;default:normal" json:"credit_status"`
 	Notes          *string        `json:"notes,omitempty"`
 	CreatedBy      int64          `json:"created_by"`
 	UpdatedBy      int64          `json:"updated_by"`
@@ -181,55 +196,16 @@ const (
 	UserStatusActive   = "active"
 	UserStatusDisabled = "disabled"
 
-	RoleAdmin     = "admin"
-	RoleLawyer    = "lawyer"
-	RoleAssistant = "assistant"
-	RoleViewer    = "viewer"
+	RoleAdmin         = "admin"
+	RoleLawyer        = "lawyer"
+	RoleAssistant     = "assistant"
+	RolePartnerLawyer = "partner_lawyer"
 
 	TaskStatusTodo       = "todo"
 	TaskStatusInProgress = "in_progress"
 	TaskStatusDone       = "done"
 	TaskStatusCancelled  = "cancelled"
-
-	CaseStatusConsulting  = "consulting"
-	CaseStatusFiling      = "filing"
-	CaseStatusTrial       = "trial"
-	CaseStatusMediation   = "mediation"
-	CaseStatusJudgment    = "judgment"
-	CaseStatusEnforcement = "enforcement"
-	CaseStatusClosed      = "closed"
-	CaseStatusArchived    = "archived"
 )
-
-var CaseStatusTransitions = map[string][]string{
-	CaseStatusConsulting:  {CaseStatusFiling, CaseStatusClosed},
-	CaseStatusFiling:      {CaseStatusTrial, CaseStatusMediation, CaseStatusClosed},
-	CaseStatusTrial:       {CaseStatusMediation, CaseStatusJudgment, CaseStatusClosed},
-	CaseStatusMediation:   {CaseStatusTrial, CaseStatusJudgment, CaseStatusClosed},
-	CaseStatusJudgment:    {CaseStatusEnforcement, CaseStatusClosed},
-	CaseStatusEnforcement: {CaseStatusClosed},
-	CaseStatusClosed:      {CaseStatusArchived},
-}
-
-func CanTransitionCaseStatus(from, to string) bool {
-	if from == to {
-		return true
-	}
-	allowed, ok := CaseStatusTransitions[from]
-	if !ok {
-		return false
-	}
-	for _, s := range allowed {
-		if s == to {
-			return true
-		}
-	}
-	return false
-}
-
-func IsClosedCaseStatus(status string) bool {
-	return status == CaseStatusClosed || status == CaseStatusArchived
-}
 
 func UserHasRole(roles []string, role string) bool {
 	for _, r := range roles {

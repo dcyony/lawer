@@ -1,15 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "standalone",
-  async rewrites() {
-    const backend = process.env.BACKEND_URL || "http://localhost:8080";
-    return [
-      {
-        source: "/api/:path*",
-        destination: `${backend}/api/:path*`,
-      },
-    ];
-  },
+  // /api/* 由 app/api/[...path]/route.ts 运行时代理，读取 BACKEND_URL 环境变量
 };
 
 export default nextConfig;

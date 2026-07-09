@@ -6,9 +6,9 @@ import (
 	"os"
 	"path/filepath"
 
-	"law-project/backend/internal/config"
-	"law-project/backend/internal/database"
-	"law-project/backend/pkg/response"
+	"lawer/backend/internal/config"
+	"lawer/backend/internal/database"
+	"lawer/backend/pkg/response"
 
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"

@@ -3,7 +3,7 @@ package audit
 import (
 	"encoding/json"
 
-	"law-project/backend/internal/models"
+	"lawer/backend/internal/models"
 
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"

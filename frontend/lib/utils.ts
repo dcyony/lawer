@@ -32,3 +32,23 @@ export function formatDate(iso?: string | null): string {
   if (!iso) return "-";
   return new Date(iso).toLocaleDateString("zh-CN");
 }
+
+/** Parse agency fee rate input (e.g. "5%", "5", "0.05") to decimal fraction. */
+export function parseAgencyFeeRate(input: string): number | undefined {
+  const s = input.trim();
+  if (!s) return undefined;
+  const hasPercent = s.endsWith("%");
+  const numStr = hasPercent ? s.slice(0, -1).trim() : s;
+  const num = Number.parseFloat(numStr);
+  if (Number.isNaN(num) || num < 0) return undefined;
+  if (hasPercent || num > 1) return num / 100;
+  return num;
+}
+
+/** Format stored decimal rate (0.05) as percentage text (5%). */
+export function formatAgencyFeeRate(rate?: number | null): string {
+  if (rate == null) return "-";
+  const pct = rate * 100;
+  const text = Number.isInteger(pct) ? String(pct) : pct.toFixed(2).replace(/\.?0+$/, "");
+  return `${text}%`;
+}

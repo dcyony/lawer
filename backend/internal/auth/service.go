@@ -4,10 +4,10 @@ import (
 	"errors"
 	"time"
 
-	"law-project/backend/internal/audit"
-	"law-project/backend/internal/models"
-	jwtpkg "law-project/backend/pkg/jwt"
-	"law-project/backend/pkg/apperr"
+	"lawer/backend/internal/audit"
+	"lawer/backend/internal/models"
+	jwtpkg "lawer/backend/pkg/jwt"
+	"lawer/backend/pkg/apperr"
 
 	"github.com/gin-gonic/gin"
 	"golang.org/x/crypto/bcrypt"

@@ -3,7 +3,7 @@ package database
 import (
 	"fmt"
 
-	"law-project/backend/internal/models"
+	"lawer/backend/internal/models"
 
 	"golang.org/x/crypto/bcrypt"
 	"gorm.io/gorm"

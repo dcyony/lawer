@@ -4,10 +4,10 @@ import (
 	"errors"
 	"strings"
 
-	"law-project/backend/internal/audit"
-	"law-project/backend/internal/models"
-	"law-project/backend/pkg/apperr"
-	"law-project/backend/pkg/pagination"
+	"lawer/backend/internal/audit"
+	"lawer/backend/internal/models"
+	"lawer/backend/pkg/apperr"
+	"lawer/backend/pkg/pagination"
 
 	"github.com/gin-gonic/gin"
 	"golang.org/x/crypto/bcrypt"
@@ -158,6 +158,25 @@ func (s *Service) Update(c *gin.Context, actorID, id int64, req UpdateRequest) (
 		return nil, err
 	}
 
+	if req.Status == models.UserStatusDisabled && id == actorID {
+		return nil, apperr.ErrBadRequest
+	}
+
+	wasAdmin := userHasRole(user.Roles, models.RoleAdmin)
+	willBeAdmin := containsRole(req.Roles, models.RoleAdmin) && req.Status == models.UserStatusActive
+	if wasAdmin && id == actorID && !containsRole(req.Roles, models.RoleAdmin) {
+		return nil, apperr.ErrBadRequest
+	}
+	if wasAdmin && !willBeAdmin {
+		count, err := s.countActiveAdmins(id)
+		if err != nil {
+			return nil, err
+		}
+		if count == 0 {
+			return nil, apperr.ErrBadRequest
+		}
+	}
+
 	roles, err := s.loadRoles(req.Roles)
 	if err != nil {
 		return nil, err
@@ -211,6 +230,17 @@ func (s *Service) ResetPassword(c *gin.Context, actorID, id int64, req ResetPass
 }
 
 func (s *Service) loadRoles(codes []string) ([]models.Role, error) {
+	allowed := map[string]struct{}{
+		models.RoleAdmin:         {},
+		models.RoleLawyer:        {},
+		models.RoleAssistant:     {},
+		models.RolePartnerLawyer: {},
+	}
+	for _, code := range codes {
+		if _, ok := allowed[code]; !ok {
+			return nil, apperr.ErrBadRequest
+		}
+	}
 	var roles []models.Role
 	if err := s.db.Where("code in ?", codes).Find(&roles).Error; err != nil {
 		return nil, err
@@ -219,6 +249,37 @@ func (s *Service) loadRoles(codes []string) ([]models.Role, error) {
 		return nil, apperr.ErrBadRequest
 	}
 	return roles, nil
+}
+
+func (s *Service) countActiveAdmins(excludeID int64) (int64, error) {
+	var count int64
+	q := s.db.Model(&models.User{}).
+		Joins("join user_roles ur on ur.user_id = users.id").
+		Joins("join roles r on r.id = ur.role_id").
+		Where("r.code = ? and users.status = ?", models.RoleAdmin, models.UserStatusActive)
+	if excludeID > 0 {
+		q = q.Where("users.id <> ?", excludeID)
+	}
+	err := q.Count(&count).Error
+	return count, err
+}
+
+func userHasRole(roles []models.Role, code string) bool {
+	for _, role := range roles {
+		if role.Code == code {
+			return true
+		}
+	}
+	return false
+}
+
+func containsRole(codes []string, code string) bool {
+	for _, c := range codes {
+		if c == code {
+			return true
+		}
+	}
+	return false
 }
 
 func toUserItem(user models.User) UserItem {

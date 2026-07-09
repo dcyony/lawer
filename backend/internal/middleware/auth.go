@@ -3,10 +3,10 @@ package middleware
 import (
 	"strings"
 
-	"law-project/backend/internal/models"
-	jwtpkg "law-project/backend/pkg/jwt"
-	"law-project/backend/pkg/apperr"
-	"law-project/backend/pkg/response"
+	"lawer/backend/internal/models"
+	jwtpkg "lawer/backend/pkg/jwt"
+	"lawer/backend/pkg/apperr"
+	"lawer/backend/pkg/response"
 
 	"github.com/gin-gonic/gin"
 )

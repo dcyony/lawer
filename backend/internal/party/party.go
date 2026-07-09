@@ -4,9 +4,9 @@ import (
 	"errors"
 	"time"
 
-	"law-project/backend/internal/access"
-	"law-project/backend/internal/models"
-	"law-project/backend/pkg/apperr"
+	"lawer/backend/internal/access"
+	"lawer/backend/internal/models"
+	"lawer/backend/pkg/apperr"
 
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"

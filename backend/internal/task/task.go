@@ -6,12 +6,12 @@ import (
 	"strings"
 	"time"
 
-	"law-project/backend/internal/access"
-	"law-project/backend/internal/audit"
-	"law-project/backend/internal/middleware"
-	"law-project/backend/internal/models"
-	"law-project/backend/pkg/apperr"
-	"law-project/backend/pkg/pagination"
+	"lawer/backend/internal/access"
+	"lawer/backend/internal/audit"
+	"lawer/backend/internal/middleware"
+	"lawer/backend/internal/models"
+	"lawer/backend/pkg/apperr"
+	"lawer/backend/pkg/pagination"
 
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
